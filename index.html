@@ -2,67 +2,933 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>home of Joe Ketty</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://unpkg.com/mvp.css">
+    <title>Alex K. Chen - Home Page</title>
+    <style>
+      body {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        line-height: 1.6;
+        color: #333;
+        background: #fff;
+        margin: 0;
+        padding: 0;
+      }
+
+      .container {
+        display: flex;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .sidebar {
+        width: 200px;
+        background: #f0f0f0;
+        padding: 20px;
+        min-height: 100vh;
+        border-right: 1px solid #ccc;
+      }
+
+      .sidebar h2 {
+        font-size: 1.2em;
+        margin-bottom: 15px;
+        color: #003366;
+      }
+
+      .sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .sidebar li {
+        margin-bottom: 10px;
+      }
+
+      .sidebar a {
+        color: #003366;
+        text-decoration: none;
+        font-size: 0.95em;
+      }
+
+      .sidebar a:hover {
+        text-decoration: underline;
+      }
+
+      .content {
+        flex: 1;
+        padding: 30px 40px;
+      }
+
+      h1 {
+        font-size: 2em;
+        color: #003366;
+        margin-bottom: 5px;
+        border-bottom: 2px solid #003366;
+        padding-bottom: 10px;
+      }
+
+      h2 {
+        font-size: 1.5em;
+        color: #003366;
+        margin-top: 30px;
+        margin-bottom: 15px;
+      }
+
+      h3 {
+        font-size: 1.2em;
+        color: #333;
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+
+      p {
+        margin-bottom: 12px;
+        text-align: justify;
+      }
+
+      .subtitle {
+        font-style: italic;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      ul.publications {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      ul.publications li {
+        margin-bottom: 15px;
+        padding-left: 20px;
+        text-indent: -20px;
+      }
+
+      ul.interests {
+        margin-left: 20px;
+      }
+
+      ul.interests li {
+        margin-bottom: 8px;
+      }
+
+      .contact-info {
+        background: #f9f9f9;
+        padding: 15px;
+        border-left: 3px solid #003366;
+        margin: 20px 0;
+      }
+
+      a {
+        color: #003366;
+      }
+
+      a:visited {
+        color: #551a8b;
+      }
+
+      hr {
+        border: 0;
+        border-top: 1px solid #ccc;
+        margin: 25px 0;
+      }
+
+      .applet-container {
+        background: #f9f9f9;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        margin: 20px 0;
+      }
+
+      canvas {
+        border: 1px solid #999;
+        display: block;
+        margin: 15px auto;
+        background: white;
+      }
+
+      #personalityChart {
+        max-width: 400px;
+        margin: 20px auto;
+        display: block;
+      }
+
+      .controls {
+        text-align: center;
+        margin: 15px 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+
+      .controls label {
+        margin-right: 10px;
+        font-weight: bold;
+      }
+
+      .controls input[type="range"] {
+        width: 200px;
+        vertical-align: middle;
+      }
+
+      .controls button {
+        background: #003366;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        margin: 5px;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+
+      .controls button:hover {
+        background: #004488;
+      }
+
+      .quiz-container {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .quiz-question {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        border-left: 4px solid #003366;
+      }
+
+      .quiz-question h4 {
+        margin-top: 0;
+        color: #003366;
+        font-size: 1em;
+      }
+
+      .quiz-options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .quiz-options label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 3px;
+        transition: background 0.2s;
+      }
+
+      .quiz-options label:hover {
+        background: #f0f0f0;
+      }
+
+      .quiz-options input[type="radio"] {
+        margin-right: 10px;
+      }
+
+      .quiz-result {
+        background: #e8f4f8;
+        padding: 20px;
+        border-radius: 5px;
+        border-left: 4px solid #003366;
+        margin-top: 20px;
+      }
+
+      .quiz-result h3 {
+        margin-top: 0;
+        color: #003366;
+      }
+
+      .trait-bar {
+        margin: 15px 0;
+      }
+
+      .trait-bar-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        font-size: 0.9em;
+      }
+
+      .trait-bar-container {
+        background: #ddd;
+        height: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .trait-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #003366, #0066cc);
+        transition: width 0.5s ease;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          min-height: auto;
+          border-right: none;
+          border-bottom: 1px solid #ccc;
+        }
+      }
+    </style>
   </head>
   <body>
-    <main>
-      <article>
-        <p>My name is <strong>Joe Ketty</strong>. I love cats 😺</p>
-        <p>I got my first cat when I was 2.</p>
-        <p>You can find images of all of my cats <a href="https://placekitten.com/">here</a>.</p>
-      </article>
-      <hr>
-      <section>
-        <header>
-          <h2>meet my cat fam</h2>
-        </header>
-        <aside>
-          <img alt="an image of a cat" src="img/200.jpg" height="150">
-          <h3><a href="http://example.com/">Chloe's Instagram</a></h3>
-          <p>
-            <blockquote>
-              "The smallest feline is a masterpiece."
-              <footer>- Leonardo da Vinci</footer>
-            </blockquote>
-          </p>
-        </aside>
-        <aside>
-          <img alt="an image of a cat" src="img/225.jpg" height="150">
-          <h3><a href="http://example.com/">Jack's Twitter</a></h3>
-          <p>
-            <blockquote>
-              "A man who carries a cat by the tail learns something he can learn in no other way."
-              <footer>- Mark Twain</footer>
-            </blockquote>
-          </p>
-        </aside>
-        <aside>
-          <img alt="an image of a cat" src="img/250.jpg" height="150">
-          <h3><a href="http://example.com/">Luna's Facebook</a></h3>
-          <p>
-            <blockquote>
-              "Time spent with cats is never wasted."
-              <footer>- Sigmund Freud</footer>
-            </blockquote>
-          </p>
-        </aside>
-      </section>
-      <hr>
-      <article>
-        <p><strong>Important things you should know about cats:</strong></p>
+    <div class="container">
+      <div class="sidebar">
+        <h2>Navigation</h2>
         <ul>
-          <li><a href="https://www.petfinder.com/cats/living-with-your-cat/how-to-play-cat-9-fun-ways/">How to Play with Your Cat in 9 Fun Ways</a></li>
-          <li><a href="https://www.guinnessworldrecords.com/world-records/largest-living-cat#:~:text=The%20largest%20living%20cat%20is,418.2%20kg%20(922%20lb).">The biggest at in the world</a></li>
-          <li><a href="https://www.rspcapetinsurance.org.au/pet-care/cat-care/grooming-your-cat">The ultimate guide to grooming your cat</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#applet">Interactive Demo</a></li>
+          <li><a href="#quiz">Personality Quiz</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#teaching">Teaching</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-      </article>
-      <footer>
-        <section>
-          <small>built with ❤️  using <a href="https://andybrewer.github.io/mvp/">mvp.css</a> &bull; <a href=https://github.com/radekosmulski/personal-site>fork on github</a> and build your own site</small>
+
+        <h2 style="margin-top: 30px;">Links</h2>
+        <ul>
+          <li><a href="#">CV (PDF)</a></li>
+          <li><a href="#">Google Scholar</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">ORCID</a></li>
+        </ul>
+      </div>
+
+      <div class="content">
+        <h1>Alex K. Chen</h1>
+        <p class="subtitle">Researcher | Educator | Scholar</p>
+
+        <section id="about">
+          <h2>About</h2>
+          <p>Welcome to my academic homepage. I am a researcher and educator with interests spanning multiple disciplines including computer science, data science, and interdisciplinary studies.</p>
+
+          <p>My work focuses on the intersection of theory and practice, with an emphasis on developing novel approaches to complex problems. I am committed to both advancing knowledge through research and fostering the next generation of scholars through teaching.</p>
         </section>
-      </footer>
-    </main>
+
+        <section id="research">
+          <h2>Research Interests</h2>
+          <ul class="interests">
+            <li>Machine Learning and Artificial Intelligence</li>
+            <li>Data Science and Statistical Methods</li>
+            <li>Computational Methods and Algorithms</li>
+            <li>Interdisciplinary Applications of Technology</li>
+            <li>Scientific Computing and Visualization</li>
+          </ul>
+
+          <h3>Current Projects</h3>
+          <p>I am currently working on several research projects involving large-scale data analysis, development of novel algorithms, and applications to real-world problems. My research is supported by various grants and collaborative partnerships.</p>
+        </section>
+
+        <hr>
+
+        <section id="applet">
+          <h2>Interactive Demo: Entropic Regularization</h2>
+          <p>This interactive applet demonstrates entropic regularization in optimal transport using the Sinkhorn algorithm. The visualization shows how the regularization parameter affects the transport plan between two probability distributions.</p>
+
+          <div class="applet-container">
+            <canvas id="transportCanvas" width="500" height="500"></canvas>
+
+            <div class="controls">
+              <div>
+                <label for="epsilon">Regularization (ε):</label>
+                <input type="range" id="epsilon" min="0.01" max="1" step="0.01" value="0.1">
+                <span id="epsilonValue">0.1</span>
+              </div>
+              <div style="margin-top: 10px;">
+                <button id="runButton">Run Sinkhorn</button>
+                <button id="resetButton">Reset</button>
+              </div>
+              <div style="margin-top: 10px;">
+                <small>Iterations: <span id="iterations">0</span> | Convergence: <span id="convergence">0.000</span></small>
+              </div>
+            </div>
+
+            <p style="text-align: center; font-size: 0.9em; margin-top: 15px;">
+              <strong>Instructions:</strong> Adjust the regularization parameter ε and click "Run Sinkhorn" to see how it affects the optimal transport plan. Lower values produce sparser solutions, while higher values produce smoother distributions.
+            </p>
+          </div>
+        </section>
+
+        <hr>
+
+        <section id="quiz">
+          <h2>Personality Inventory Quiz</h2>
+          <p>This interactive personality inventory assesses five major dimensions of personality: Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism. Answer the questions below to see your personality profile.</p>
+
+          <div class="applet-container">
+            <div class="quiz-container">
+              <form id="personalityQuiz">
+                <div class="quiz-question">
+                  <h4>1. I enjoy exploring new ideas and experiences.</h4>
+                  <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="5" required> Strongly Agree</label>
+                    <label><input type="radio" name="q1" value="4"> Agree</label>
+                    <label><input type="radio" name="q1" value="3"> Neutral</label>
+                    <label><input type="radio" name="q1" value="2"> Disagree</label>
+                    <label><input type="radio" name="q1" value="1"> Strongly Disagree</label>
+                  </div>
+                </div>
+
+                <div class="quiz-question">
+                  <h4>2. I am always well-prepared and organized.</h4>
+                  <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="5" required> Strongly Agree</label>
+                    <label><input type="radio" name="q2" value="4"> Agree</label>
+                    <label><input type="radio" name="q2" value="3"> Neutral</label>
+                    <label><input type="radio" name="q2" value="2"> Disagree</label>
+                    <label><input type="radio" name="q2" value="1"> Strongly Disagree</label>
+                  </div>
+                </div>
+
+                <div class="quiz-question">
+                  <h4>3. I feel energized when around other people.</h4>
+                  <div class="quiz-options">
+                    <label><input type="radio" name="q3" value="5" required> Strongly Agree</label>
+                    <label><input type="radio" name="q3" value="4"> Agree</label>
+                    <label><input type="radio" name="q3" value="3"> Neutral</label>
+                    <label><input type="radio" name="q3" value="2"> Disagree</label>
+                    <label><input type="radio" name="q3" value="1"> Strongly Disagree</label>
+                  </div>
+                </div>
+
+                <div class="quiz-question">
+                  <h4>4. I am sympathetic and concerned for others.</h4>
+                  <div class="quiz-options">
+                    <label><input type="radio" name="q4" value="5" required> Strongly Agree</label>
+                    <label><input type="radio" name="q4" value="4"> Agree</label>
+                    <label><input type="radio" name="q4" value="3"> Neutral</label>
+                    <label><input type="radio" name="q4" value="2"> Disagree</label>
+                    <label><input type="radio" name="q4" value="1"> Strongly Disagree</label>
+                  </div>
+                </div>
+
+                <div class="quiz-question">
+                  <h4>5. I often worry about things.</h4>
+                  <div class="quiz-options">
+                    <label><input type="radio" name="q5" value="5" required> Strongly Agree</label>
+                    <label><input type="radio" name="q5" value="4"> Agree</label>
+                    <label><input type="radio" name="q5" value="3"> Neutral</label>
+                    <label><input type="radio" name="q5" value="2"> Disagree</label>
+                    <label><input type="radio" name="q5" value="1"> Strongly Disagree</label>
+                  </div>
+                </div>
+
+                <div class="quiz-question">
+                  <h4>6. I have a vivid imagination and love abstract concepts.</h4>
+                  <div class="quiz-options">
+                    <label><input type="radio" name="q6" value="5" required> Strongly Agree</label>
+                    <label><input type="radio" name="q6" value="4"> Agree</label>
+                    <label><input type="radio" name="q6" value="3"> Neutral</label>
+                    <label><input type="radio" name="q6" value="2"> Disagree</label>
+                    <label><input type="radio" name="q6" value="1"> Strongly Disagree</label>
+                  </div>
+                </div>
+
+                <div class="quiz-question">
+                  <h4>7. I pay attention to details and follow through on tasks.</h4>
+                  <div class="quiz-options">
+                    <label><input type="radio" name="q7" value="5" required> Strongly Agree</label>
+                    <label><input type="radio" name="q7" value="4"> Agree</label>
+                    <label><input type="radio" name="q7" value="3"> Neutral</label>
+                    <label><input type="radio" name="q7" value="2"> Disagree</label>
+                    <label><input type="radio" name="q7" value="1"> Strongly Disagree</label>
+                  </div>
+                </div>
+
+                <div class="quiz-question">
+                  <h4>8. I enjoy being the center of attention in social situations.</h4>
+                  <div class="quiz-options">
+                    <label><input type="radio" name="q8" value="5" required> Strongly Agree</label>
+                    <label><input type="radio" name="q8" value="4"> Agree</label>
+                    <label><input type="radio" name="q8" value="3"> Neutral</label>
+                    <label><input type="radio" name="q8" value="2"> Disagree</label>
+                    <label><input type="radio" name="q8" value="1"> Strongly Disagree</label>
+                  </div>
+                </div>
+
+                <div class="quiz-question">
+                  <h4>9. I trust others and assume good intentions.</h4>
+                  <div class="quiz-options">
+                    <label><input type="radio" name="q9" value="5" required> Strongly Agree</label>
+                    <label><input type="radio" name="q9" value="4"> Agree</label>
+                    <label><input type="radio" name="q9" value="3"> Neutral</label>
+                    <label><input type="radio" name="q9" value="2"> Disagree</label>
+                    <label><input type="radio" name="q9" value="1"> Strongly Disagree</label>
+                  </div>
+                </div>
+
+                <div class="quiz-question">
+                  <h4>10. I tend to feel anxious or stressed frequently.</h4>
+                  <div class="quiz-options">
+                    <label><input type="radio" name="q10" value="5" required> Strongly Agree</label>
+                    <label><input type="radio" name="q10" value="4"> Agree</label>
+                    <label><input type="radio" name="q10" value="3"> Neutral</label>
+                    <label><input type="radio" name="q10" value="2"> Disagree</label>
+                    <label><input type="radio" name="q10" value="1"> Strongly Disagree</label>
+                  </div>
+                </div>
+
+                <div class="controls">
+                  <button type="submit">Calculate Results</button>
+                  <button type="button" id="resetQuiz">Reset Quiz</button>
+                </div>
+              </form>
+
+              <div id="quizResults" style="display: none;" class="quiz-result">
+                <h3>Your Personality Profile</h3>
+                <canvas id="personalityChart" width="400" height="400"></canvas>
+                <div id="resultsContent"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <section id="publications">
+          <h2>Selected Publications</h2>
+          <ul class="publications">
+            <li>Chen, A.K. et al. (2024). "Novel Approaches to Data Analysis." <i>Journal of Computational Research</i>, 45(3), 123-145.</li>
+
+            <li>Chen, A.K. and Smith, J. (2023). "Machine Learning Applications in Modern Research." <i>Proceedings of the International Conference on AI</i>, pp. 78-92.</li>
+
+            <li>Chen, A.K. (2023). "Computational Methods for Large-Scale Problems." <i>ACM Transactions on Computing</i>, 12(2), 234-256.</li>
+
+            <li>Chen, A.K., Johnson, M., and Williams, R. (2022). "Interdisciplinary Perspectives on Technology." <i>Science Today</i>, 89(4), 445-467.</li>
+          </ul>
+
+          <p>For a complete list of publications, please see my <a href="#">Google Scholar profile</a> or <a href="#">CV</a>.</p>
+        </section>
+
+        <hr>
+
+        <section id="teaching">
+          <h2>Teaching</h2>
+
+          <h3>Current Courses</h3>
+          <ul>
+            <li><strong>Introduction to Data Science</strong> - Undergraduate level</li>
+            <li><strong>Advanced Machine Learning</strong> - Graduate level</li>
+          </ul>
+
+          <h3>Previous Courses</h3>
+          <ul>
+            <li>Algorithms and Data Structures</li>
+            <li>Statistical Methods</li>
+            <li>Research Methods and Design</li>
+          </ul>
+        </section>
+
+        <hr>
+
+        <section id="contact">
+          <h2>Contact Information</h2>
+          <div class="contact-info">
+            <p><strong>Email:</strong> akchen [at] example.edu</p>
+            <p><strong>Office:</strong> Building Name, Room 123</p>
+            <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+            <p><strong>Office Hours:</strong> Tuesday and Thursday, 2:00-4:00 PM, or by appointment</p>
+          </div>
+        </section>
+
+        <hr>
+
+        <p style="font-size: 0.9em; color: #666;">
+          <i>Last updated: November 2025</i>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // Entropic Regularization Applet - Sinkhorn Algorithm
+      const canvas = document.getElementById('transportCanvas');
+      const ctx = canvas.getContext('2d');
+      const n = 20; // Grid size
+
+      let costMatrix = [];
+      let transportPlan = [];
+      let sourceDistribution = [];
+      let targetDistribution = [];
+
+      // Initialize distributions and cost matrix
+      function initialize() {
+        // Create two different distributions
+        sourceDistribution = new Array(n).fill(0);
+        targetDistribution = new Array(n).fill(0);
+
+        // Gaussian-like distributions
+        for (let i = 0; i < n; i++) {
+          sourceDistribution[i] = Math.exp(-Math.pow(i - n/3, 2) / 20);
+          targetDistribution[i] = Math.exp(-Math.pow(i - 2*n/3, 2) / 20);
+        }
+
+        // Normalize
+        let sumSource = sourceDistribution.reduce((a, b) => a + b, 0);
+        let sumTarget = targetDistribution.reduce((a, b) => a + b, 0);
+        sourceDistribution = sourceDistribution.map(x => x / sumSource);
+        targetDistribution = targetDistribution.map(x => x / sumTarget);
+
+        // Create cost matrix (Euclidean distance)
+        costMatrix = Array(n).fill(0).map(() => Array(n).fill(0));
+        for (let i = 0; i < n; i++) {
+          for (let j = 0; j < n; j++) {
+            costMatrix[i][j] = Math.pow(i - j, 2);
+          }
+        }
+
+        // Initialize transport plan
+        transportPlan = Array(n).fill(0).map(() => Array(n).fill(1/n/n));
+      }
+
+      // Sinkhorn algorithm
+      function sinkhorn(epsilon, maxIter = 100) {
+        // Compute kernel matrix
+        const K = Array(n).fill(0).map(() => Array(n).fill(0));
+        for (let i = 0; i < n; i++) {
+          for (let j = 0; j < n; j++) {
+            K[i][j] = Math.exp(-costMatrix[i][j] / epsilon);
+          }
+        }
+
+        let u = new Array(n).fill(1/n);
+        let v = new Array(n).fill(1/n);
+
+        let iter = 0;
+        let error = 1;
+
+        while (iter < maxIter && error > 1e-6) {
+          const u_old = [...u];
+
+          // Update u
+          for (let i = 0; i < n; i++) {
+            let sum = 0;
+            for (let j = 0; j < n; j++) {
+              sum += K[i][j] * v[j];
+            }
+            u[i] = sourceDistribution[i] / (sum + 1e-10);
+          }
+
+          // Update v
+          for (let j = 0; j < n; j++) {
+            let sum = 0;
+            for (let i = 0; i < n; i++) {
+              sum += K[i][j] * u[i];
+            }
+            v[j] = targetDistribution[j] / (sum + 1e-10);
+          }
+
+          // Compute error
+          error = 0;
+          for (let i = 0; i < n; i++) {
+            error += Math.abs(u[i] - u_old[i]);
+          }
+
+          iter++;
+        }
+
+        // Compute transport plan
+        for (let i = 0; i < n; i++) {
+          for (let j = 0; j < n; j++) {
+            transportPlan[i][j] = u[i] * K[i][j] * v[j];
+          }
+        }
+
+        return { iter, error };
+      }
+
+      // Visualize the transport plan
+      function visualize() {
+        const cellSize = canvas.width / n;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Find max value for normalization
+        let maxVal = 0;
+        for (let i = 0; i < n; i++) {
+          for (let j = 0; j < n; j++) {
+            maxVal = Math.max(maxVal, transportPlan[i][j]);
+          }
+        }
+
+        // Draw transport plan heatmap
+        for (let i = 0; i < n; i++) {
+          for (let j = 0; j < n; j++) {
+            const intensity = transportPlan[i][j] / maxVal;
+            const color = Math.floor(255 * (1 - intensity));
+            ctx.fillStyle = `rgb(${color}, ${color}, 255)`;
+            ctx.fillRect(j * cellSize, i * cellSize, cellSize, cellSize);
+          }
+        }
+
+        // Draw grid
+        ctx.strokeStyle = '#ddd';
+        ctx.lineWidth = 0.5;
+        for (let i = 0; i <= n; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * cellSize, 0);
+          ctx.lineTo(i * cellSize, canvas.height);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(0, i * cellSize);
+          ctx.lineTo(canvas.width, i * cellSize);
+          ctx.stroke();
+        }
+
+        // Add text to show it's working
+        ctx.fillStyle = '#003366';
+        ctx.font = '14px Arial';
+        ctx.fillText('Source (rows) → Target (columns)', 10, canvas.height - 5);
+      }
+
+      // Event listeners
+      document.getElementById('epsilon').addEventListener('input', function() {
+        document.getElementById('epsilonValue').textContent = this.value;
+      });
+
+      document.getElementById('runButton').addEventListener('click', function() {
+        const epsilon = parseFloat(document.getElementById('epsilon').value);
+        const result = sinkhorn(epsilon);
+        visualize();
+        document.getElementById('iterations').textContent = result.iter;
+        document.getElementById('convergence').textContent = result.error.toFixed(6);
+      });
+
+      document.getElementById('resetButton').addEventListener('click', function() {
+        initialize();
+        visualize();
+        document.getElementById('iterations').textContent = '0';
+        document.getElementById('convergence').textContent = '0.000';
+      });
+
+      // Initialize on load
+      initialize();
+      visualize();
+
+      // Personality Quiz Logic
+      const quizForm = document.getElementById('personalityQuiz');
+      const quizResults = document.getElementById('quizResults');
+      const resultsContent = document.getElementById('resultsContent');
+      const resetQuizBtn = document.getElementById('resetQuiz');
+
+      // Question mappings to traits
+      const questionTraits = {
+        q1: 'openness',
+        q2: 'conscientiousness',
+        q3: 'extraversion',
+        q4: 'agreeableness',
+        q5: 'neuroticism',
+        q6: 'openness',
+        q7: 'conscientiousness',
+        q8: 'extraversion',
+        q9: 'agreeableness',
+        q10: 'neuroticism'
+      };
+
+      const traitDescriptions = {
+        openness: {
+          name: 'Openness to Experience',
+          high: 'You are imaginative, creative, and open to new experiences.',
+          low: 'You prefer routine and familiar experiences.'
+        },
+        conscientiousness: {
+          name: 'Conscientiousness',
+          high: 'You are organized, responsible, and reliable.',
+          low: 'You are spontaneous and flexible.'
+        },
+        extraversion: {
+          name: 'Extraversion',
+          high: 'You are outgoing, energetic, and enjoy social interactions.',
+          low: 'You are reserved and prefer solitude or small groups.'
+        },
+        agreeableness: {
+          name: 'Agreeableness',
+          high: 'You are compassionate, cooperative, and trusting.',
+          low: 'You are analytical and skeptical.'
+        },
+        neuroticism: {
+          name: 'Emotional Stability',
+          high: 'You may experience more emotional variability.',
+          low: 'You are calm and emotionally stable.',
+          reverse: true
+        }
+      };
+
+      quizForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Calculate scores
+        const scores = {
+          openness: 0,
+          conscientiousness: 0,
+          extraversion: 0,
+          agreeableness: 0,
+          neuroticism: 0
+        };
+
+        const counts = {
+          openness: 0,
+          conscientiousness: 0,
+          extraversion: 0,
+          agreeableness: 0,
+          neuroticism: 0
+        };
+
+        // Collect responses
+        for (let i = 1; i <= 10; i++) {
+          const answer = document.querySelector(`input[name="q${i}"]:checked`);
+          if (answer) {
+            const trait = questionTraits[`q${i}`];
+            scores[trait] += parseInt(answer.value);
+            counts[trait]++;
+          }
+        }
+
+        // Calculate percentages
+        const percentages = {};
+        for (let trait in scores) {
+          percentages[trait] = (scores[trait] / (counts[trait] * 5)) * 100;
+        }
+
+        // Display results
+        displayResults(percentages);
+        drawRadarChart(percentages);
+        quizResults.style.display = 'block';
+        quizResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      function drawRadarChart(percentages) {
+        const chartCanvas = document.getElementById('personalityChart');
+        const chartCtx = chartCanvas.getContext('2d');
+        const centerX = chartCanvas.width / 2;
+        const centerY = chartCanvas.height / 2;
+        const maxRadius = 150;
+
+        // Clear canvas
+        chartCtx.clearRect(0, 0, chartCanvas.width, chartCanvas.height);
+
+        // Trait labels and data
+        const traits = [
+          { key: 'openness', label: 'Openness', angle: -Math.PI / 2 },
+          { key: 'conscientiousness', label: 'Conscientiousness', angle: -Math.PI / 2 + (2 * Math.PI / 5) },
+          { key: 'extraversion', label: 'Extraversion', angle: -Math.PI / 2 + (4 * Math.PI / 5) },
+          { key: 'agreeableness', label: 'Agreeableness', angle: -Math.PI / 2 + (6 * Math.PI / 5) },
+          { key: 'neuroticism', label: 'Emotional Stability', angle: -Math.PI / 2 + (8 * Math.PI / 5) }
+        ];
+
+        // Draw background grid circles
+        chartCtx.strokeStyle = '#ddd';
+        chartCtx.lineWidth = 1;
+        for (let i = 1; i <= 5; i++) {
+          chartCtx.beginPath();
+          chartCtx.arc(centerX, centerY, (maxRadius / 5) * i, 0, 2 * Math.PI);
+          chartCtx.stroke();
+        }
+
+        // Draw axes and labels
+        chartCtx.strokeStyle = '#ccc';
+        chartCtx.fillStyle = '#003366';
+        chartCtx.font = 'bold 12px Arial';
+        chartCtx.textAlign = 'center';
+        chartCtx.textBaseline = 'middle';
+
+        traits.forEach(trait => {
+          const x = centerX + Math.cos(trait.angle) * maxRadius;
+          const y = centerY + Math.sin(trait.angle) * maxRadius;
+
+          // Draw axis line
+          chartCtx.beginPath();
+          chartCtx.moveTo(centerX, centerY);
+          chartCtx.lineTo(x, y);
+          chartCtx.stroke();
+
+          // Draw label
+          const labelX = centerX + Math.cos(trait.angle) * (maxRadius + 30);
+          const labelY = centerY + Math.sin(trait.angle) * (maxRadius + 30);
+          chartCtx.fillText(trait.label, labelX, labelY);
+        });
+
+        // Draw data polygon
+        chartCtx.beginPath();
+        chartCtx.strokeStyle = '#003366';
+        chartCtx.fillStyle = 'rgba(0, 51, 102, 0.3)';
+        chartCtx.lineWidth = 2;
+
+        traits.forEach((trait, index) => {
+          const value = percentages[trait.key] / 100;
+          const radius = maxRadius * value;
+          const x = centerX + Math.cos(trait.angle) * radius;
+          const y = centerY + Math.sin(trait.angle) * radius;
+
+          if (index === 0) {
+            chartCtx.moveTo(x, y);
+          } else {
+            chartCtx.lineTo(x, y);
+          }
+        });
+
+        chartCtx.closePath();
+        chartCtx.fill();
+        chartCtx.stroke();
+
+        // Draw data points
+        chartCtx.fillStyle = '#003366';
+        traits.forEach(trait => {
+          const value = percentages[trait.key] / 100;
+          const radius = maxRadius * value;
+          const x = centerX + Math.cos(trait.angle) * radius;
+          const y = centerY + Math.sin(trait.angle) * radius;
+
+          chartCtx.beginPath();
+          chartCtx.arc(x, y, 5, 0, 2 * Math.PI);
+          chartCtx.fill();
+        });
+
+        // Draw center point
+        chartCtx.fillStyle = '#666';
+        chartCtx.beginPath();
+        chartCtx.arc(centerX, centerY, 3, 0, 2 * Math.PI);
+        chartCtx.fill();
+      }
+
+      function displayResults(percentages) {
+        let html = '';
+
+        for (let trait in percentages) {
+          const percent = percentages[trait];
+          const info = traitDescriptions[trait];
+          const isHigh = percent > 60;
+          const description = info.reverse ?
+            (isHigh ? info.high : info.low) :
+            (isHigh ? info.high : info.low);
+
+          html += `
+            <div class="trait-bar">
+              <div class="trait-bar-label">
+                <strong>${info.name}</strong>
+                <span>${percent.toFixed(0)}%</span>
+              </div>
+              <div class="trait-bar-container">
+                <div class="trait-bar-fill" style="width: ${percent}%"></div>
+              </div>
+              <p style="margin-top: 5px; font-size: 0.9em; color: #555;">${description}</p>
+            </div>
+          `;
+        }
+
+        resultsContent.innerHTML = html;
+      }
+
+      resetQuizBtn.addEventListener('click', function() {
+        quizForm.reset();
+        quizResults.style.display = 'none';
+        window.scrollTo({ top: document.getElementById('quiz').offsetTop - 100, behavior: 'smooth' });
+      });
+    </script>
   </body>
 </html>
